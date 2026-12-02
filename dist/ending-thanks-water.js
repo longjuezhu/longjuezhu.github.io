@@ -2,7 +2,7 @@
   const lettering=document.querySelector('.thanks-lettering');
   const image=lettering.querySelector('img'),canvas=lettering.querySelector('canvas');
   canvas.hidden=true;
-  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false});
+  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
   if(!gl)return;
   function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   const program=gl.createProgram();
@@ -77,7 +77,7 @@
         }
         vec3 reflection=.8+.19*cos(vec3(0.,2.1,4.2)+tile.x*.18+tile.y*.16-time*.4);
         if(speck>.56)ink.rgb=mix(ink.rgb,reflection,trailLight*.8);
-        gl_FragColor=ink;
+        gl_FragColor=vec4(ink.rgb*ink.a,ink.a);
       }
     }`));
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
