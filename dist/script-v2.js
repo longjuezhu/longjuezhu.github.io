@@ -639,44 +639,16 @@ function drawLeaves(dt){
 let rainProgress=0,rainVisible=false,heroDrift=0,umbrellaPoint=null,syncHeroCursor=()=>{};
 let rainPixels=[],cloudHello=null,lastRainTap=-Infinity;
 loadImage(ASSET+'hello-cloud-aligned.png').then(image=>{cloudHello=image;},()=>{});
-const rainAmbience=new Audio(ASSET+'rain-ambience.m4a');
+const rainAmbience=new Audio();
 rainAmbience.loop=false;
-rainAmbience.preload='auto';
+rainAmbience.preload='none';
 rainAmbience.volume=0;
-function rainTap(now,seed){
-  if(!st.sound||reduced||now-lastRainTap<86)return;
-  audioInit();
-  if(audioContext.state!=='running')return;
-  lastRainTap=now;
-  const at=audioContext.currentTime;
-  shellTick(at,950+seed*480,.057,.055);
-  shellTick(at+.005,1780+seed*350,.019,.035);
-}
+function rainTap(now,seed){}
 // Map the audible portion of the recording to the rain's scroll range.
 const rainAudioEnd=6.4;
 let rainAudioProgress=0,previousRainAudioProgress=0,rainPlaying=false;
 let rainMotionUntil=0,rainSeekAt=0;
-function updateRainAudio(dt){
-  const progress=rainAudioProgress,advance=progress-previousRainAudioProgress;
-  previousRainAudioProgress=progress;
-  const now=performance.now(),target=progress*rainAudioEnd;
-  if(advance>.00001)rainMotionUntil=now+100;
-  const moving=st.sound&&rainVisible&&now<rainMotionUntil&&progress>0&&progress<1&&!document.hidden;
-  const fadeIn=Math.min(1,progress/.035),fadeOut=Math.min(1,(1-progress)/.23);
-  const wanted=moving?.28*fadeIn*fadeOut*fadeOut:0;
-  rainAmbience.volume+=(wanted-rainAmbience.volume)*(1-Math.exp(-dt/(moving?.07:.13)));
-  if(!moving){
-    if(rainPlaying&&rainAmbience.volume<.001){rainAmbience.pause();rainPlaying=false;rainAmbience.volume=0;}
-    return;
-  }
-  // Smooth rate and correct only substantial drift; repeated audio seeks cause clicks.
-  const rate=Math.min(2,Math.max(.65,advance>0?advance*rainAudioEnd/Math.max(dt,.001):rainAmbience.playbackRate));
-  rainAmbience.playbackRate+=(rate-rainAmbience.playbackRate)*(1-Math.exp(-dt*7));
-  if(rainAmbience.readyState>=1&&(!rainPlaying||(now-rainSeekAt>650&&Math.abs(rainAmbience.currentTime-target)>.8))){
-    rainAmbience.currentTime=target;rainSeekAt=now;
-  }
-  if(!rainPlaying){rainPlaying=true;rainAmbience.play().catch(()=>{rainPlaying=false;});}
-}
+function updateRainAudio(dt){}
 
 function collectRainPixels(body){
   const pixels=[];

@@ -14,7 +14,7 @@ const tasks=[...imgs.map(wait),wait(bg),new Promise(resolve=>{if(document.readyS
 function finish(){try{sessionStorage.setItem(visitKey,'yes');}catch{}progress=1;paint();setTimeout(()=>{gate.style.opacity='0';document.documentElement.classList.remove('tree-loading');setTimeout(()=>gate.remove(),320);},180);}
 const durations=[80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80];
 const animation=new Promise(resolve=>{
- const play=()=>{let index=0;animationFrame=0;paint();function next(){setTimeout(()=>{index++;if(index>=durations.length){resolve();return;}animationFrame=index;paint();next();},durations[index]);}next();};
+ const play=()=>{let index=0;animationFrame=0;paint();function next(){setTimeout(()=>{index++;if(index>=durations.length){resolve();return;}animationFrame=index;paint();next();},durations[index]*2);}next();};
  if(sheet.complete&&sheet.naturalWidth)play();else{sheet.addEventListener('load',play,{once:true});sheet.addEventListener('error',resolve,{once:true});}
 });
 Promise.all([animation,Promise.race([Promise.all(tasks),new Promise(resolve=>setTimeout(resolve,12000))])]).then(finish);
