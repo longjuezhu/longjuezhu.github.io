@@ -1,4 +1,6 @@
 (()=>{
+const visitKey='portfolio-tree-loaded';
+try{if(sessionStorage.getItem(visitKey)==='yes')return;}catch{}
 const css=document.createElement('style');css.textContent='html.tree-loading{overflow:hidden}#tree-loader{position:fixed;inset:0;z-index:2147483647;background:#fffefa;display:grid;place-content:center;justify-items:center;transition:opacity .3s}#tree-loader canvas{width:175px;height:175px;image-rendering:pixelated}#tree-loader p{font:12px monospace;color:#526971;margin:0}';document.head.append(css);document.documentElement.classList.add('tree-loading');
 const sheet=new Image();sheet.src='./assets/loading-tree-frames.png';let progress=0,ctx,gate,animationFrame=0;
 function paint(){if(!ctx||!sheet.complete||!sheet.naturalWidth)return;const f=Math.min(47,animationFrame);ctx.clearRect(0,0,175,175);ctx.drawImage(sheet,(f%8)*175,Math.floor(f/8)*175,175,175,0,0,175,175);const data=ctx.getImageData(0,0,175,175);for(let i=0;i<data.data.length;i+=4){if(data.data[i]>237&&data.data[i+1]>237&&data.data[i+2]>237)data.data[i+3]=0;}ctx.putImageData(data,0,0);gate.querySelector('p').textContent=Math.round(progress*100)+'%';}
@@ -9,7 +11,7 @@ const tick=()=>{done++;progress=Math.min(1,done/total);};
 const wait=img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});
 const bg=new Image();bg.src='./assets/background.png';
 const tasks=[...imgs.map(wait),wait(bg),new Promise(resolve=>{if(document.readyState==='complete')resolve();else addEventListener('load',resolve,{once:true});})].map(p=>p.then(tick));
-function finish(){progress=1;paint();setTimeout(()=>{gate.style.opacity='0';document.documentElement.classList.remove('tree-loading');setTimeout(()=>gate.remove(),320);},180);}
+function finish(){try{sessionStorage.setItem(visitKey,'yes');}catch{}progress=1;paint();setTimeout(()=>{gate.style.opacity='0';document.documentElement.classList.remove('tree-loading');setTimeout(()=>gate.remove(),320);},180);}
 const durations=[80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80];
 const animation=new Promise(resolve=>{
  const play=()=>{let index=0;animationFrame=0;paint();function next(){setTimeout(()=>{index++;if(index>=durations.length){resolve();return;}animationFrame=index;paint();next();},durations[index]);}next();};
