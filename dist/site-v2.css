@@ -282,3 +282,6 @@ html::-webkit-scrollbar{display:none}
 .portfolio-project-frame{position:fixed;inset:0;width:100%;height:100dvh;border:0;background:#fffefa;z-index:10000}
 body.viewing-project{overflow:hidden}body.viewing-project>.pixel-pointer{display:none!important}
 body.viewing-project>main,body.viewing-project>.topbar,body.viewing-project>.hero-bottom{visibility:hidden}
+
+#motion{display:none!important}
+@media(pointer:coarse){.hero-track{height:139svh}.hero{height:100svh}#rainOverlay,.portfolio-project-frame{height:100svh}}

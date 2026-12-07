@@ -309,6 +309,8 @@
     }
   }
 
+  const endingLightCanvas=document.createElement('canvas');
+  const endingLightCtx=endingLightCanvas.getContext('2d');
   function draw(now) {
     frame = 0;
     if (!visible) return;
@@ -360,7 +362,10 @@
       ctx.globalAlpha=1;
       ctx.clearRect(0,0,width,height);
       // Reuse the exact home light renderer at ending-local dimensions and pointer.
-      const saved={vw,vh,x:light.x,y:light.y,px:input.pointer.x,py:input.pointer.y,field:lightField,drift:heroDrift};
+      const saved={canvas:lightCanvas,ctx:lightCtx,vw,vh,x:light.x,y:light.y,px:input.pointer.x,py:input.pointer.y,field:lightField,drift:heroDrift};
+      lightCanvas=endingLightCanvas;lightCtx=endingLightCtx;
+      if(lightCanvas.width!==saved.canvas.width)lightCanvas.width=saved.canvas.width;
+      if(lightCanvas.height!==saved.canvas.height)lightCanvas.height=saved.canvas.height;
       vw=section.clientWidth;vh=section.clientHeight;heroDrift=0;lightField=endingField;
       const rect=section.getBoundingClientRect();
       const target=pointer??{x:.54,y:.58};
@@ -373,7 +378,7 @@
       ctx.imageSmoothingEnabled=false;
       ctx.drawImage(lightCanvas,0,0,vw,vh,0,0,width,height);
       lightCtx.setTransform(oldTransform);
-      vw=saved.vw;vh=saved.vh;light.x=saved.x;light.y=saved.y;
+      lightCanvas=saved.canvas;lightCtx=saved.ctx;vw=saved.vw;vh=saved.vh;light.x=saved.x;light.y=saved.y;
       input.pointer.x=saved.px;input.pointer.y=saved.py;lightField=saved.field;heroDrift=saved.drift;
     }
     ctx.globalAlpha=1;
