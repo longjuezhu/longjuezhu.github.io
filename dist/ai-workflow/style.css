@@ -42,9 +42,9 @@ dialog[open] { display: grid; place-items: center; }
 dialog img { max-width: 92vw; max-height: 90dvh; pointer-events: none; }
 body:has(dialog[open]) { overflow: hidden; }
 @media(max-width: 760px) {
- header { display: flex; position: sticky; top: 0; z-index: 2; align-items: center; gap: 14px; min-height: 54px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: #fffefa; font-weight: 650; }
- header button { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
- nav { display: none; top: 54px; z-index: 3; padding: 12px; box-shadow: 6px 0 24px #0001; }
+ body { --mobile-header-height: 56px; --mobile-header-border: 1px; }
+ header { display: flex; position: sticky; top: 0; z-index: 4; align-items: flex-start; height: var(--mobile-header-height); padding: 6px 18px 0 16px; border-bottom: var(--mobile-header-border) solid #EEECE5; background: #FFFEFA; }
+ nav { display: none; top: calc(var(--mobile-header-height) - var(--mobile-header-border)); z-index: 3; width: min(82vw, 320px); }
  nav.visible { display: block; }
  main { margin: 0; padding: 32px 18px 65px; }
  .case { padding: 16px; }
@@ -185,8 +185,6 @@ dialog img.crop-workflow[src$="design-components.gif"] { clip-path: inset(0 calc
 }
 
 
-#toc a[aria-current] { background: #FAF9F5; }
-#toc :is(a, summary):hover { background: #F4F1E7; }
 
 .similar-stage { display: block; padding: 0; background: transparent; }
 .similar-stage .figure { width: 100%; aspect-ratio: 1315 / 1316; }
@@ -202,13 +200,17 @@ dialog img.crop-workflow[src$="design-components.gif"], dialog img.crop-workflow
 :root { --rail: 250px; }
 #toc { padding: 24px 14px; }
 #toc .toc-title { top: 0; margin: 0 0 18px; height: 38px; font-size: 14px; font-weight: 500; color: #666; }
-#toc > details + details { margin-top: 2px; }
-#toc > details > summary, #toc .section-links > a { padding: 9px 12px; min-height: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: #4c4c4c; }
+#toc > details + details, #toc .section-links + .section-links, #toc .subsection-links, #toc .subsection-links > a + a { margin-top: 2px; }
+#toc > details > summary, #toc .section-links > a { padding: 9px 12px; min-height: 0; font-size: 14px; font-weight: 400; line-height: 21px; color: #4C4C4C; }
 #toc .section-links > a { padding-left: 16px; }
-#toc > details > div { padding: 2px 0 5px 10px; }
-#toc > details > summary::after { width: 7px; height: 7px; transform: rotate(45deg); transition: transform .18s; }
+#toc > details > div { padding: 2px 0 0 10px; }
+#toc .subsection-links { padding-left: 14px; }
+#toc .subsection-links > a { padding-left: 20px; font-size: 13px; font-weight: 400; line-height: 19.5px; color: #686868; }
+#toc a[aria-current] { background: #FAF9F5; color: #171717; font-weight: 500; }
+#toc :is(a, summary):hover { background: #F4F1E7; }
+#toc > details > summary::after { flex: 0 0 7px; width: 7px; height: 7px; border-color: #555; transform: rotate(45deg); transition: transform .18s; }
 #toc > details[open] > summary::after { transform: rotate(225deg); }
-#rail-toggle { top: 24px; left: 160px; width: 72px; height: 38px; border: 0; border-radius: 7px; background: #FFFEFA; font: 400 14px inherit; font-size: 14px; }
+#rail-toggle { top: 24px; left: 160px; width: 72px; height: 38px; border: 0; border-radius: 7px; background: #FFFEFA; font-size: 14px; font-weight: 400; }
 body.rail-collapsed #rail-toggle { left: 20px; border: 1px solid #eceae4; }
 #rail-toggle:hover { background: #F4F1E7; }
 
@@ -221,18 +223,20 @@ body.rail-collapsed #rail-toggle { left: 20px; border: 1px solid #eceae4; }
 .component-demo > .figure:nth-child(2) { border-radius: 9.4787% / 4.4053%; }
 
 /* Article typography sampled from the Figma text layers. */
-main {
+:root {
   --article-font: "Portfolio PuHuiTi", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --section-font: "PingFang SC", "苹方", "Portfolio PuHuiTi", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: var(--article-font);
+}
+main {
   --body-ink: rgb(0 0 0 / 55%);
   font: 400 20px/30px var(--article-font);
 }
 main :is(p, li, td, figcaption) { color: var(--body-ink); }
 main h1 { font: 700 clamp(38px, 6vw, 64px)/1 var(--article-font); color: #000; }
 main h1 + p { font-size: 24px; line-height: 1.25; color: #242424; }
-main h2 { font: 400 16px/1 var(--section-font); color: #5e5855; }
+main h2 { font: 400 16px/1 var(--article-font); color: #5e5855; }
 main h3 { font: 700 32px/1.1 var(--article-font); color: #000; }
-main h4 { font: 900 24px/1.1 var(--section-font); color: rgb(0 0 0 / 75%); }
+main h4 { font: 700 24px/1.1 var(--article-font); color: rgb(0 0 0 / 75%); }
 main h5 { font: 500 20px/30px var(--article-font); color: rgb(0 0 0 / 95%); }
 main .scheme-comparison figcaption, main .case p { font-size: 16px; line-height: 24px; }
 main .case p { color: var(--body-ink); }
@@ -248,7 +252,6 @@ main .case p { color: var(--body-ink); }
 @font-face { font-family: "Portfolio PuHuiTi"; font-weight: 400; font-display: swap; src: url("fonts/AlibabaPuHuiTi-3-55-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Portfolio PuHuiTi"; font-weight: 500; font-display: swap; src: url("fonts/AlibabaPuHuiTi-3-65-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Portfolio PuHuiTi"; font-weight: 700; font-display: swap; src: url("fonts/AlibabaPuHuiTi-3-85-Bold.woff2") format("woff2"); }
-@font-face { font-family: "Portfolio PuHuiTi"; font-weight: 900; font-display: swap; src: url("fonts/AlibabaPuHuiTi-3-105-Heavy.woff2") format("woff2"); }
 
 /* The 1920px reference uses a centered 932px reading column. */
 main {
@@ -335,3 +338,13 @@ main h5 { font-size: inherit; line-height: inherit; }
 }
 
 #s0-6-1 ~ .figure:has(img[alt="制定规则"]), #s1-0 + .figure, main > .case:first-of-type { border-radius: 12px; overflow: hidden; }
+
+.mobile-home { display: none; }
+@media (max-width: 760px) {
+  body > header { font-size: 14px; font-weight: 400; line-height: 21px; }
+  body > header #menu { width: 58px; height: 44px; border: 0; border-radius: 0; background: transparent; color: #262626; padding: 0; text-align: left; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  body > header .mobile-home { display: inline-flex; align-items: center; height: 44px; margin-left: auto; color: #111111; white-space: nowrap; }
+  #toc .toc-title { display: none; }
+  #toc { padding: 12px 14px 24px; }
+}
+

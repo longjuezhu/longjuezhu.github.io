@@ -8,7 +8,7 @@ let scrollDrag=null;scrollTrack.addEventListener('pointerdown',e=>{e.preventDefa
 sidebarToggle.textContent='';
 const mobile=matchMedia('(max-width:1050px)');
 let userToggled=false;
-function setSidebar(open){body.classList.toggle('sidebar-closed',!open);sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.setAttribute('aria-label',open?'收起侧边导航':'展开侧边导航');sidebarToggle.textContent=open?'收起目录':'展开目录';sidebar.setAttribute('aria-hidden',String(!open));}
+function setSidebar(open){body.classList.toggle('sidebar-closed',!open);sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.setAttribute('aria-label',open?'收起侧边导航':'展开侧边导航');sidebarToggle.textContent=mobile.matches?'目录':(open?'收起目录':'展开目录');sidebar.setAttribute('aria-hidden',String(!open));}
 setSidebar(false);
 mobile.addEventListener('change',()=>{if(!userToggled)setSidebar(false)});
 sidebarToggle.addEventListener('click',()=>{userToggled=true;setSidebar(body.classList.contains('sidebar-closed'))});
@@ -37,3 +37,6 @@ viewer.addEventListener('wheel',e=>{e.preventDefault();const prev=scale;scale=Ma
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!viewer.hidden)close();else if(mobile.matches)setSidebar(false)}});
 })();
 
+
+
+const homeLink=document.createElement('a');homeLink.className='mobile-home-link';homeLink.href='https://longjuezhu.github.io/';homeLink.textContent='返回首页';document.body.append(homeLink);

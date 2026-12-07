@@ -285,3 +285,5 @@ body.viewing-project>main,body.viewing-project>.topbar,body.viewing-project>.her
 
 #motion{display:none!important}
 @media(pointer:coarse){.hero-track{height:139svh}.hero{height:100svh}#rainOverlay,.portfolio-project-frame{height:100svh}}
+
+.legacy-copy-link{display:block;color:inherit}.legacy-copy-link:focus-visible{outline:2px solid #547d9c;outline-offset:4px}
