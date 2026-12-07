@@ -6,18 +6,21 @@ const sheet=new Image();sheet.src='./assets/loading-tree-frames.png';let progres
 function paint(){if(!ctx||!sheet.complete||!sheet.naturalWidth)return;const f=Math.min(47,animationFrame);ctx.clearRect(0,0,175,175);ctx.drawImage(sheet,(f%8)*175,Math.floor(f/8)*175,175,175,0,0,175,175);const data=ctx.getImageData(0,0,175,175);for(let i=0;i<data.data.length;i+=4){if(data.data[i]>237&&data.data[i+1]>237&&data.data[i+2]>237)data.data[i+3]=0;}ctx.putImageData(data,0,0);gate.querySelector('p').textContent=Math.round(progress*100)+'%';}
 sheet.onload=paint;
 function start(){gate=document.createElement('div');gate.id='tree-loader';gate.setAttribute('role','status');gate.setAttribute('aria-label','首页加载中');gate.innerHTML='<canvas width="175" height="175" aria-hidden="true"></canvas><p>0%</p>';document.body.append(gate);ctx=gate.querySelector('canvas').getContext('2d',{willReadFrequently:true});paint();
-const imgs=[...document.querySelectorAll('.hero img')];let done=0;const total=imgs.length+2;
+const imgs=[...document.querySelectorAll('.hero img')];let done=0;const audioFiles=['study-with-me-loop.mp3','hello-quick-crack.m4a','hello-wax-fall.m4a','hello-slow-drag.m4a','hello-soft-stretch.m4a','hello-wax-hold.m4a','leaf-step-1.m4a','leaf-step-2.m4a','thanks-drop-1.mp3','thanks-drop-2.mp3'];const total=imgs.length+2+audioFiles.length;
 const tick=()=>{done++;progress=Math.min(1,done/total);};
 const wait=img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});});
 const bg=new Image();bg.src='./assets/background.png';
-const tasks=[...imgs.map(wait),wait(bg),new Promise(resolve=>{if(document.readyState==='complete')resolve();else addEventListener('load',resolve,{once:true});})].map(p=>p.then(tick));
+const tasks=[...audioFiles.map(name=>fetch('./assets/'+name).then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer();})),...imgs.map(wait),wait(bg),new Promise(resolve=>{if(document.readyState==='complete')resolve();else addEventListener('load',resolve,{once:true});})].map(p=>p.then(tick));
 function finish(){try{sessionStorage.setItem(visitKey,'yes');}catch{}progress=1;paint();setTimeout(()=>{gate.style.opacity='0';document.documentElement.classList.remove('tree-loading');setTimeout(()=>gate.remove(),320);},180);}
 const durations=[80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80];
 const animation=new Promise(resolve=>{
  const play=()=>{let index=0;animationFrame=0;paint();function next(){setTimeout(()=>{index++;if(index>=durations.length){resolve();return;}animationFrame=index;paint();next();},durations[index]*2);}next();};
  if(sheet.complete&&sheet.naturalWidth)play();else{sheet.addEventListener('load',play,{once:true});sheet.addEventListener('error',resolve,{once:true});}
 });
-Promise.all([animation,Promise.race([Promise.all(tasks),new Promise(resolve=>setTimeout(resolve,12000))])]).then(finish);
+function enter(){Promise.resolve().then(()=>window.portfolioStartAudio?.()).then(finish,()=>{
+const button=document.createElement('button');button.textContent='开启声音进入';button.style.cssText='border:1px solid #94adc2;background:#fffefa;color:#263c50;padding:12px 22px;cursor:pointer';gate.querySelector('p').textContent='画面与音频已准备好';gate.append(button);button.onclick=()=>{const result=window.portfolioStartAudio?.();Promise.resolve(result).then(finish,()=>{gate.querySelector('p').textContent='声音未能启动，请再次点击';});};
+});}
+Promise.all([animation,Promise.all(tasks)]).then(enter,()=>{gate.querySelector('p').textContent='部分资源加载失败，请重试';const b=document.createElement('button');b.textContent='重新加载';b.onclick=()=>location.reload();gate.append(b);});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

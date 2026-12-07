@@ -55,7 +55,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)resetPointe
 addEventListener('orientationchange',()=>{motion.anchorX=input.pointer.x/vw;motion.anchorY=input.pointer.y/vh;motion.origin=null;});
 if(coarse)hintText.innerHTML='Touch &amp; glide across Hello<br><small>Crack the shell, then feel it spring back</small>';
 const st={before:null,after:null,body:null,active:[],centers:[],broken:new Set(),cracks:new Map(),fragments:[],pressing:false,pressAt:0,lastBreak:0,lastSound:0,sound:false,soft:false,helloDirty:true,pressX:W/2,pressY:H/2,grabX:W/2,grabY:H/2,dragX:0,dragY:0,elasticX:0,elasticY:0,elasticVX:0,elasticVY:0,pressure:0,velocity:0,interacted:false};
-const music=new Audio(ASSET+'study-with-me-loop.mp3');music.preload='none';music.loop=true;music.volume=.22;
+const music=new Audio(ASSET+'study-with-me-loop.mp3');music.preload='auto';music.loop=true;music.volume=.22;
 let audioContext;
 let audioMaster,noiseBuffer,frictionGain;
 function audioInit(){
@@ -337,7 +337,11 @@ soundButton.addEventListener('click',()=>{
   soundWanted=true;audioInit();audioContext.resume().catch(()=>{});tryMusic();
 });
 tryMusic();
-
+window.portfolioStartAudio=()=>{
+ if(!soundWanted)return Promise.resolve();
+ audioInit();audioContext.resume().catch(()=>{});
+ return music.play().then(()=>showSound(true));
+};
 
 let softSource,softFrame,shellCoverage,shellFeatherAlpha;
 function drawSoftBody(p,px,py){
