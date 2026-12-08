@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style id="loader-first-paint">html.tree-loading{overflow:hidden;background:#fffefa}html.tree-loading body{visibility:hidden}html.tree-loading #tree-loader{visibility:visible}</style>
-<script>try{if(sessionStorage.getItem('portfolio-tree-loaded')!=='yes')document.documentElement.classList.add('tree-loading');}catch(e){document.documentElement.classList.add('tree-loading');}window.setTimeout(function(){if(!document.getElementById('tree-loader'))document.documentElement.classList.remove('tree-loading');},15000);</script>
+<style id="loader-first-paint">html:not(.portfolio-ready){overflow:hidden!important;background:#fffefa!important}html:not(.portfolio-ready) body>*:not(#tree-loader){opacity:0!important;visibility:hidden!important;pointer-events:none!important}#tree-loader{visibility:visible!important}</style>
+<script>try{if(sessionStorage.getItem('portfolio-tree-loaded')==='yes')document.documentElement.classList.add('portfolio-ready');}catch(e){}</script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
   <meta name="description" content="Juejuezi — design, technology, and a little room to play.">
   <title>JUEJUEZI.DESIGN — Portfolio</title>
   <link rel="stylesheet" href="./site-v2.css?v=143">
-<script src="./tree-loader.js?v=151"></script></head>
+<script src="./tree-loader.js?v=152"></script></head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Juejuezi Design, back to top">JUEJUEZI<span class="brand-dot">.</span>DESIGN</a>
