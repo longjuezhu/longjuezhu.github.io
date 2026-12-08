@@ -19,7 +19,7 @@ const animation=new Promise(resolve=>{
  if(sheet.complete&&sheet.naturalWidth)play();else{sheet.addEventListener('load',play,{once:true});sheet.addEventListener('error',resolve,{once:true});}
 });
 function enter(){Promise.resolve().then(()=>window.portfolioStartAudio?.()).then(finish,()=>{
-const button=document.createElement('button');button.textContent='进入';button.style.cssText='border:1px solid #94adc2;background:#fffefa;color:#263c50;padding:12px 22px;cursor:pointer';gate.querySelector('p').textContent='';gate.append(button);button.onclick=()=>{const result=window.portfolioStartAudio?.();Promise.resolve(result).then(finish,()=>{gate.querySelector('p').textContent='声音未能启动，请再次点击';});};
+const button=document.createElement('button');button.textContent='进入';button.style.cssText='border:0;background:transparent;color:#263c50;padding:16px 32px;min-width:100px;min-height:48px;font:16px/1.5 Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent';gate.querySelector('p').textContent='';gate.append(button);button.onclick=()=>{const result=window.portfolioStartAudio?.();Promise.resolve(result).then(finish,()=>{gate.querySelector('p').textContent='声音未能启动，请再次点击';});};
 });}
 Promise.all([animation,Promise.all(tasks)]).then(enter,()=>{gate.querySelector('p').textContent='部分资源加载失败，请重试';const b=document.createElement('button');b.textContent='重新加载';b.onclick=()=>location.reload();gate.append(b);});
 }
