@@ -308,12 +308,14 @@ resetButton.addEventListener('click',()=>{
   if(rainProgress>0)window.scrollTo({top:0,behavior:'instant'});
 });
 let soundWanted=true,musicAttempt=0;
+try{soundWanted=sessionStorage.getItem('portfolio-sound-preference')!=='off';}catch{}
 function showSound(enabled){
   st.sound=enabled;
   soundButton.textContent=enabled?'SOUND[OFF]':'SOUND[ON]';
   soundButton.setAttribute('aria-pressed',String(enabled));
 }
 function tryMusic(){
+  if(!soundWanted)return;
   const attempt=++musicAttempt;
   music.play().then(()=>{
     if(attempt===musicAttempt&&soundWanted)showSound(true);
@@ -331,12 +333,23 @@ function unlockSound(event){
 document.addEventListener('click',unlockSound,true);
 soundButton.addEventListener('click',()=>{
   if(st.sound){
-    soundWanted=false;musicAttempt++;showSound(false);music.pause();for(const clip of helloRecordings)clip.pause();setFriction(0);
+    soundWanted=false;try{sessionStorage.setItem('portfolio-sound-preference','off');}catch{}musicAttempt++;showSound(false);music.pause();for(const clip of helloRecordings)clip.pause();setFriction(0);
     return;
   }
-  soundWanted=true;audioInit();audioContext.resume().catch(()=>{});tryMusic();
+  soundWanted=true;try{sessionStorage.setItem('portfolio-sound-preference','on');}catch{}audioInit();audioContext.resume().catch(()=>{});tryMusic();
 });
 tryMusic();
+function restorePortfolioMusic(){
+ if(!soundWanted||document.hidden||document.body.classList.contains('viewing-project'))return;
+ if(music.paused){music.volume=.22;tryMusic();}
+ document.addEventListener('pointerdown',resumeOnReturn,{capture:true,once:true});
+}
+function resumeOnReturn(event){
+ if(soundButton.contains(event.target)||!soundWanted)return;
+ if(music.paused){audioInit();audioContext.resume().catch(()=>{});tryMusic();}
+}
+addEventListener('pageshow',restorePortfolioMusic);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)restorePortfolioMusic();});
 window.portfolioStartAudio=()=>{
  if(!soundWanted)return Promise.resolve();
  audioInit();audioContext.resume().catch(()=>{});
